@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Tesla OAuth Callback</title>
+</head>
+<body>
+  <h1>Tesla OAuth Callback</h1>
+  <p id="code"></p>
+  <p id="state"></p>
+  <script>
+    const params = new URLSearchParams(window.location.search);
+    const code = params.get("code");
+    const state = params.get("state");
+
+    if (code !== null) {
+      document.getElementById("code").textContent = "code: " + code;
+    }
+    if (state !== null) {
+      document.getElementById("state").textContent = "state: " + state;
+    }
+  </script>
+</body>
+</html>
